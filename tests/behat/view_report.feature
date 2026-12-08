@@ -28,8 +28,8 @@ Feature: View the rubric grading report
     And I set the following fields to these values:
       | Name | Test rubric |
     And I define the following rubric:
-      | Spelling | Poor spelling | 0 | Good spelling | 2 |
-      | Pictures | No pictures   | 0 | Some pictures | 2 |
+      | Spelling | Poor spelling | 1 | Good spelling | 2 |
+      | Pictures | No pictures   | 1 | Some pictures | 2 |
     And I press "Save rubric and make it ready"
 
   @javascript
@@ -37,7 +37,7 @@ Feature: View the rubric grading report
     Given I go to "Student 1" "Test assignment" activity advanced grading page
     And I grade by filling the rubric with:
       | Spelling | 2 | Several spelling mistakes. |
-      | Pictures | 0 |                            |
+      | Pictures | 1 |                            |
     And I save the advanced grading form
     When I am on the "Test assignment" "assign activity" page
     And I navigate to "Rubric grading report" in current page administration
