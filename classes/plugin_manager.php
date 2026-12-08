@@ -28,6 +28,9 @@ use cm_info;
 use report_rubricgrading\local\mod\assign;
 use report_rubricgrading\local\plugin_base;
 
+/**
+ * Loads the activity specific implementation used by the report.
+ */
 class plugin_manager {
     /**
      * Get an array of the supported activity module plugins, enabled in the plugin settings.

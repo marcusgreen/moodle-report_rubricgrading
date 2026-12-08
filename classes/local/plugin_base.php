@@ -31,6 +31,9 @@ use report_rubricgrading\reportbuilder\local\systemreports\rubric_grading;
 use stdClass;
 use xmldb_table;
 
+/**
+ * Base class for activity specific implementations of the report.
+ */
 abstract class plugin_base {
     /**
      * @var cm_info Activity course module instance.
@@ -127,6 +130,7 @@ abstract class plugin_base {
 
     /**
      * Add any extra fields we need to the temp table.
+     * @param xmldb_table $xmldbtable
      * @return void
      */
     public function add_report_fields(xmldb_table $xmldbtable): void {
@@ -135,6 +139,7 @@ abstract class plugin_base {
 
     /**
      * Add any extra keys we need to the temp table.
+     * @param xmldb_table $xmldbtable
      * @return void
      */
     public function add_report_keys(xmldb_table $xmldbtable): void {

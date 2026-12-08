@@ -15,17 +15,18 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Data to control defaults when creating and running a question
+ * Admin settings for the rubric grading report.
  *
  * @package    report_rubricgrading
  * @copyright  2025 Marcus Green
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+defined('MOODLE_INTERNAL') || die();
+
 use core\plugin_manager;
 
 if ($ADMIN->fulltree) {
-
     // Find all installed plugins which support rubric grading and want this report to work.
     $choices = [];
     $pluginswithfunction = get_plugins_with_function('supports_report_rubricgrading');
