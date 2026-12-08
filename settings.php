@@ -47,7 +47,7 @@ if ($ADMIN->fulltree) {
         'report_rubricgrading/supported_plugins',
         new lang_string('supportedplugins', 'report_rubricgrading'),
         new lang_string('supportedplugins_desc', 'report_rubricgrading'),
-        ['mod_assign' => 1],
+        ['assign' => 1],
         $choices,
     ));
 }
