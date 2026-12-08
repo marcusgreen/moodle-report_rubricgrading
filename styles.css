@@ -14,5 +14,5 @@
 /* Align all cell content to the top of each row. */
 #rubricpivot-table-wrap td,
 #rubricpivot-table-wrap th {
-    vertical-align: top !important;
+    vertical-align: top;
 }

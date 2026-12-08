@@ -32,12 +32,12 @@ use coding_exception;
 use PHPUnit\Framework\Attributes\CoversClass;
 use report_rubricgrading\local\mod\assign;
 
+#[CoversClass(plugin_manager::class)]
 /**
  * Tests for plugin_manager.
  *
  * @covers \report_rubricgrading\plugin_manager
  */
-#[CoversClass(plugin_manager::class)]
 final class plugin_manager_test extends advanced_testcase {
     public function test_is_activity_supported_uses_plugin_config(): void {
         $this->resetAfterTest();

@@ -32,12 +32,12 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use ReflectionMethod;
 use report_rubricgrading\local\mod\assign;
 
+#[CoversClass(assign::class)]
 /**
  * Tests for the assign implementation.
  *
  * @covers \report_rubricgrading\local\mod\assign
  */
-#[CoversClass(assign::class)]
 final class local_mod_assign_test extends advanced_testcase {
     public function test_get_row_key_uses_userid(): void {
         $this->resetAfterTest();
