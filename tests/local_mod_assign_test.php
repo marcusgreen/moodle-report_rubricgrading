@@ -28,9 +28,16 @@ namespace report_rubricgrading;
 
 use advanced_testcase;
 use cm_info;
+use PHPUnit\Framework\Attributes\CoversClass;
 use ReflectionMethod;
 use report_rubricgrading\local\mod\assign;
 
+/**
+ * Tests for the assign implementation.
+ *
+ * @covers \report_rubricgrading\local\mod\assign
+ */
+#[CoversClass(assign::class)]
 final class local_mod_assign_test extends advanced_testcase {
     public function test_get_row_key_uses_userid(): void {
         $this->resetAfterTest();
@@ -40,6 +47,10 @@ final class local_mod_assign_test extends advanced_testcase {
         $this->assertSame(42, $plugin->get_row_key((object)['userid' => 42]));
     }
 
+    /**
+     * Create an assignment and return its course module.
+     * @return cm_info
+     */
     private function get_assign_cm_info(): cm_info {
         $course = $this->getDataGenerator()->create_course();
         $assign = $this->getDataGenerator()->create_module('assign', ['course' => $course->id]);
@@ -48,6 +59,12 @@ final class local_mod_assign_test extends advanced_testcase {
         return $modinfo->get_cm($assign->cmid);
     }
 
+    /**
+     * Call a protected method that returns a string.
+     * @param object $instance
+     * @param string $methodname
+     * @return string
+     */
     private function invoke_protected(object $instance, string $methodname): string {
         $method = new ReflectionMethod($instance, $methodname);
         $method->setAccessible(true);
@@ -55,4 +72,3 @@ final class local_mod_assign_test extends advanced_testcase {
         return (string)$method->invoke($instance);
     }
 }
-

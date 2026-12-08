@@ -27,15 +27,26 @@ namespace report_rubricgrading\local\mod;
 use report_rubricgrading\local\plugin_base;
 use stdClass;
 
-// Not included when exporting a reportbuilder report.
-require_once $CFG->dirroot . '/grade/grading/lib.php';
+defined('MOODLE_INTERNAL') || die();
 
+global $CFG;
+// Not included when exporting a reportbuilder report.
+require_once($CFG->dirroot . '/grade/grading/lib.php');
+
+/**
+ * Assign module implementation of the report.
+ */
 class assign extends plugin_base {
     #[\Override]
     protected function load_grading_manager(): void {
         $this->gradingmanager = get_grading_manager($this->cm->context, 'mod_assign', 'submissions');
     }
 
+    /**
+     * Get the sql if the grading method is Rubric.
+     * @return string
+     */
+    #[\Override]
     protected function get_sql_rubric(): string {
         return "SELECT grf.id,
                       ag.userid,
@@ -148,7 +159,7 @@ class assign extends plugin_base {
                     grf.score,
                     grf.remark
                 FROM {gradingform_guide_fillings}   grf
-                JOIN {gradingform_guide_criteria}   grc  ON grc.id  = grf.criterionid 
+                JOIN {gradingform_guide_criteria}   grc  ON grc.id  = grf.criterionid
                 JOIN {grading_instances}            gin  ON gin.id  = grf.instanceid AND gin.status = 1
                 JOIN {assign_grades}                ag   ON ag.id   = gin.itemid
                 JOIN {grading_definitions}          gd   ON gd.id   = gin.definitionid
@@ -166,5 +177,4 @@ class assign extends plugin_base {
     public function get_row_key(stdClass $row): mixed {
         return $row->userid;
     }
-
 }

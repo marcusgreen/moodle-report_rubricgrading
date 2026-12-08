@@ -47,6 +47,8 @@ require_once($CFG->dirroot . '/mod/assign/locallib.php');
 
 /**
  * Tests for rubric_grading.
+ *
+ * @covers \report_rubricgrading\reportbuilder\local\systemreports\rubric_grading
  */
 #[CoversClass(rubric_grading::class)]
 final class rubric_grading_test extends advanced_testcase {

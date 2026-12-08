@@ -29,8 +29,15 @@ namespace report_rubricgrading;
 use advanced_testcase;
 use cm_info;
 use coding_exception;
+use PHPUnit\Framework\Attributes\CoversClass;
 use report_rubricgrading\local\mod\assign;
 
+/**
+ * Tests for plugin_manager.
+ *
+ * @covers \report_rubricgrading\plugin_manager
+ */
+#[CoversClass(plugin_manager::class)]
 final class plugin_manager_test extends advanced_testcase {
     public function test_is_activity_supported_uses_plugin_config(): void {
         $this->resetAfterTest();
@@ -62,6 +69,11 @@ final class plugin_manager_test extends advanced_testcase {
         $this->assertNull($plugin);
     }
 
+    /**
+     * Create an activity and return its course module.
+     * @param string $modname Module name, e.g. 'assign'.
+     * @return cm_info
+     */
     private function get_cm_info(string $modname): cm_info {
         $course = $this->getDataGenerator()->create_course();
         $module = $this->getDataGenerator()->create_module($modname, ['course' => $course->id]);
@@ -70,4 +82,3 @@ final class plugin_manager_test extends advanced_testcase {
         return $modinfo->get_cm($module->cmid);
     }
 }
-
