@@ -25,30 +25,27 @@
 declare(strict_types=1);
 
 namespace report_rubricgrading;
-
-use advanced_testcase;
-use cm_info;
-use coding_exception;
 use report_rubricgrading\local\mod\assign;
+use cm_info;
 
-final class plugin_manager_test extends advanced_testcase {
+final class plugin_manager_test extends \advanced_testcase {
     public function test_is_activity_supported_uses_plugin_config(): void {
         $this->resetAfterTest();
 
         $cm = $this->get_cm_info('assign');
 
         set_config('supported_plugins', 'forum,assign', 'report_rubricgrading');
-        $this->assertTrue(plugin_manager::is_activity_supported($cm));
+        $this->assertTrue(\report_rubricgrading\plugin_manager::is_activity_supported($cm));
 
         set_config('supported_plugins', 'forum', 'report_rubricgrading');
-        $this->assertFalse(plugin_manager::is_activity_supported($cm));
+        $this->assertFalse(\report_rubricgrading\plugin_manager::is_activity_supported($cm));
     }
 
     public function test_load_returns_core_assign_implementation(): void {
         $this->resetAfterTest();
 
         $cm = $this->get_cm_info('assign');
-        $plugin = plugin_manager::load($cm);
+        $plugin = \report_rubricgrading\plugin_manager::load($cm);
 
         $this->assertInstanceOf(assign::class, $plugin);
     }
@@ -58,7 +55,7 @@ final class plugin_manager_test extends advanced_testcase {
 
         $cm = $this->get_cm_info('forum');
 
-        $plugin = plugin_manager::load($cm);
+        $plugin = \report_rubricgrading\plugin_manager::load($cm);
         $this->assertNull($plugin);
     }
 
